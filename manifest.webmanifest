@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "AIVX-01 | لغتنا السرية",
+  "short_name": "AIVX-01",
+  "description": "تشفير وفك تشفير الرسائل محلياً على الجهاز.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

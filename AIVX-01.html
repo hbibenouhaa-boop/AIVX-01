@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AIVX-01 | لغتنا السرية</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b293b;--line:#34445b;--txt:#f3f6fb;--muted:#aab7c8;--green:#39d98a;--blue:#79aaff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101827,#17283b);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px;line-height:1.6}
+main{max-width:720px;margin:auto}.brand{text-align:center;margin:12px 0 22px}.brand .mark{font-size:42px;color:var(--green)}h1{font-size:28px;margin:0}.sub{color:var(--muted);margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 28px #0002}
+label{display:block;font-weight:650;margin:12px 0 6px}textarea,input{width:100%;border:1px solid var(--line);border-radius:12px;background:#101b2a;color:var(--txt);padding:13px;font:inherit;outline:none}textarea{min-height:116px;resize:vertical}input:focus,textarea:focus{border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:135px}
+button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:750;background:var(--green);color:#092217;cursor:pointer;margin-top:14px}button.secondary{background:#31435b;color:var(--txt)}button:active{transform:scale(.99)}
+.note{font-size:13px;color:var(--muted)}.status{margin-top:12px;padding:10px 12px;border-radius:10px;background:#122a26;color:#a9f2d0;min-height:24px;overflow-wrap:anywhere}.status.err{background:#351d25;color:#ffc0c8}
+.smalltitle{color:var(--green);font-size:15px;font-weight:800}.output{direction:ltr;text-align:left;min-height:125px;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:22px 0}
+</style>
+</head>
+<body>
+<main>
+ <header class="brand"><div class="mark">⟁</div><h1>AIVX-01</h1><div class="sub">لغتنا السرية — الإصدار الأول</div></header>
+ <section class="card">
+  <div class="smalltitle">١. التشفير</div>
+  <label for="plain">اكتب رسالتك بالعربية أو بأي لغة</label>
+  <textarea id="plain" placeholder="مثلاً: مرحباً، هذه أول رسالة من AIVX-01"></textarea>
+  <label for="pass1">المفتاح السري المشترك</label>
+  <input id="pass1" type="password" autocomplete="new-password" placeholder="اتفق أنت والطرف الآخر على كلمة مرور قوية">
+  <div class="note">استعملوا نفس كلمة المرور عند التشفير وفك التشفير. لا ترسلوها مع الرسالة.</div>
+  <button id="encrypt">🔒 شفّر الرسالة</button>
+ </section>
+ <section class="card">
+  <div class="smalltitle">٢. الرسالة المشفّرة</div>
+  <textarea id="cipher" class="output" placeholder="ستظهر الرسالة المشفّرة هنا، ويمكنك نسخها وإرسالها." spellcheck="false"></textarea>
+  <button id="copy" class="secondary">نسخ الرسالة المشفّرة</button>
+ </section>
+ <section class="card">
+  <div class="smalltitle">٣. فك التشفير</div>
+  <label for="incoming">ألصق الرسالة المشفّرة التي وصلتك</label>
+  <textarea id="incoming" class="output" placeholder="ألصق النص المشفّر هنا" spellcheck="false"></textarea>
+  <label for="pass2">المفتاح السري المشترك</label>
+  <input id="pass2" type="password" autocomplete="off" placeholder="أدخل نفس كلمة المرور">
+  <button id="decrypt">🔓 فك التشفير</button>
+  <label for="decoded">الرسالة الأصلية</label>
+  <textarea id="decoded" placeholder="ستظهر الرسالة بعد فك التشفير" readonly></textarea>
+  <button id="copyDecoded" class="secondary">نسخ الرسالة الأصلية</button>
+ </section>
+ <div id="status" class="status" role="status">جاهز. التشفير يتم داخل هذا الجهاز في المتصفح.</div>
+ <section class="card">
+  <div class="smalltitle">كيف نستعمله؟</div>
+  <ol>
+   <li>اتفق مع الطرف الآخر على كلمة مرور قوية وسرية عبر وسيلة آمنة.</li>
+   <li>اكتب الرسالة وكلمة المرور ثم اضغط «شفّر الرسالة».</li>
+   <li>أرسل النص المشفّر فقط.</li>
+   <li>يفتح الطرف الآخر هذه الصفحة، ويلصق الرسالة ويدخل كلمة المرور نفسها ثم يضغط «فك التشفير».</li>
+  </ol>
+  <p class="note">هذه النسخة تشفّر النص باستخدام AES-256-GCM ومفتاح مشتق من كلمة المرور عبر PBKDF2. لا تحفظ كلمة المرور ولا ترسلها إلى أي خادم. احتفظ بنسخة من الصفحة. لا تستخدم كلمة مرور قصيرة أو معاد استخدامها.</p>
+ </section>
+ <footer>AIVX-01 • نموذج أولي محلي • لا توجد لغة سحرية: الحماية تعتمد على سرية كلمة المرور والجهاز.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+function setStatus(msg,err=false){$('status').textContent=msg;$('status').className='status'+(err?' err':'')}
+function b64(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s)}
+function unb64(s){const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+async function derive(password,salt){
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+$('encrypt').addEventListener('click',async()=>{
+ try{
+  const message=$('plain').value, password=$('pass1').value;
+  if(!message)throw Error('اكتب رسالة أولاً.');
+  if(password.length<12)throw Error('اجعل كلمة المرور 12 حرفاً على الأقل، والأفضل أطول وعشوائية.');
+  if(!crypto.subtle)throw Error('التشفير غير متاح في هذا المتصفح. افتح الصفحة في Chrome أو متصفح حديث.');
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await derive(password,salt);
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(message));
+  const packet={v:1,alg:'A256GCM',kdf:'PBKDF2-SHA256-310000',s:b64(salt),i:b64(iv),d:b64(new Uint8Array(data))};
+  $('cipher').value='AIVX01.'+b64(enc.encode(JSON.stringify(packet)));
+  $('incoming').value=$('cipher').value;
+  setStatus('تم التشفير بنجاح. أرسل النص المشفّر فقط، ولا ترسل كلمة المرور.');
+ }catch(e){setStatus(e.message||'تعذر التشفير.',true)}
+});
+$('decrypt').addEventListener('click',async()=>{
+ try{
+  const raw=$('incoming').value.trim(),password=$('pass2').value;
+  if(!raw||!password)throw Error('ألصق الرسالة وأدخل كلمة المرور.');
+  if(!crypto.subtle)throw Error('التشفير غير متاح في هذا المتصفح.');
+  if(!raw.startsWith('AIVX01.'))throw Error('صيغة الرسالة غير صحيحة؛ يجب أن تبدأ بـ AIVX01.');
+  const packet=JSON.parse(dec.decode(unb64(raw.slice(7))));
+  if(packet.v!==1||packet.alg!=='A256GCM')throw Error('إصدار الرسالة غير مدعوم.');
+  const key=await derive(password,unb64(packet.s));
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(packet.i)},key,unb64(packet.d));
+  $('decoded').value=dec.decode(plain);
+  setStatus('تم فك التشفير بنجاح.');
+ }catch(e){$('decoded').value='';setStatus('لم ينجح فك التشفير. تحقق من كلمة المرور والنص المشفّر. ('+(e.name==='OperationError'?'قد تكون كلمة المرور خاطئة أو الرسالة تغيّرت.':e.message)+')',true)}
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cipher').value);setStatus('تم نسخ الرسالة المشفّرة.')}catch(e){$('cipher').focus();$('cipher').select();setStatus('حدد النص ثم انسخه يدوياً.')}});
+$('copyDecoded').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('decoded').value);setStatus('تم نسخ الرسالة الأصلية.')}catch(e){$('decoded').focus();$('decoded').select();setStatus('حدد النص ثم انسخه يدوياً.')}});
+</script>
+</body></html>
